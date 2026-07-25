@@ -24,5 +24,18 @@ def city(starts_with=None, seed=None):
     # Что проверить в коде: если подходящих городов нет, нужно вызвать ValueError.
     # Что вернуть: строку с названием города.
     # Тесты: test_city_prefix, test_city_list.
-    # Пока оставляем пустую заготовку, чтобы ученик написал решение сам.
-    pass
+    # Шаги реализации:
+    # 1. Начать со всего списка CITY_NAMES.
+    c = CITY_NAMES
+    # 2. Если starts_with передан, оставить только города, которые начинаются с этого текста.
+    if starts_with is not None:
+        fc = [i for i in c if i.startswith(starts_with)]
+    else:
+        fc = c
+    # 3. Проверить, что после фильтрации список не пустой.
+    if not fc:
+        raise ValueError
+    # 4. Создать random через create_random(seed).
+    randomizer = create_random(seed)
+    # 5. Вернуть случайный город из подходящего списка.
+    return randomizer.choice(fc)
